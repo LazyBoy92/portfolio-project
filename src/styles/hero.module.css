@@ -1,0 +1,195 @@
+/* prettier, slightly larger typography for hero */
+:root{
+  --hero-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --hero-font-heading: "Poppins", var(--hero-font-sans);
+}
+
+/* hero container */
+.heroSection {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 20px;
+  background: var(--bg);  /* use CSS variable instead of hard-coded color */
+  color: var(--text);     /* use CSS variable instead of hard-coded color */
+  overflow: hidden;
+}
+
+
+.container {
+  display: flex;
+  flex-direction: row;   /* ➜ elemen berderet ke samping */
+  align-items: center;
+  justify-content: center;
+  gap: 40px;             /* jarak antar foto & text */
+
+  max-width: 1300px; /* lebih besar → gambar tidak tertekan */
+  width: 100%;
+
+  margin: 0 auto;
+  flex-wrap: nowrap;     /* cegah turun ke bawah */
+}
+
+/* --- card foto --- */
+.card {
+  flex-shrink: 0;
+  width: auto;           /* jangan full width */
+}
+
+/* --- text block --- */
+.content {
+  max-width: 480px;
+}
+
+
+/* ensure card background adapts to theme */
+.card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem;
+  border-radius: 18px;
+  background: var(--surface);  /* use CSS variable */
+  box-shadow: 0 18px 40px rgba(8,12,18,0.6);
+  border: 1px solid rgba(100,140,255,0.06);
+}
+
+.profileImage {
+
+
+  width: 520px;   /* ukuran fix agar tidak mengecil */
+  height: auto;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 8px 26px rgba(20,28,36,0.55);
+}
+
+/* right column */
+.content { padding: 0 0.75rem; }
+
+/* kicker / small label */
+.kicker {
+  letter-spacing: 2px;
+  color: #b8d0f2;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: var(--hero-font-sans);
+}
+
+.me { color: #79a6dd; }
+
+/* main title */
+.title {
+  font-family: var(--hero-font-heading);
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  margin: 0.15rem 0 0.9rem;
+  color: var(--text);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 18px rgba(10,14,20,0.25);
+}
+
+/* highlighted name */
+.name {
+  display: block;
+  font-family: var(--hero-font-heading);
+  color: #ffffff;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  margin-top: 6px;
+  background: linear-gradient(90deg,#4f7fb6 0%, #7fb0e6 60%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 6px 22px rgba(50,80,140,0.12);
+}
+
+/* info list */
+.infoBlock {
+  margin: 1.2rem 0;
+}
+
+.infoList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+
+.infoList li {
+  margin: 0.6rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.infoList strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.description {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 1rem 0;
+  max-width: 56ch;
+}
+
+.highlight {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.btn, .btnSecondary {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: transform .15s ease, box-shadow .15s ease;
+  margin-right: 12px;
+}
+
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.btnSecondary {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btnSecondary:hover {
+  background: rgba(var(--primary-rgb), 0.1);
+}
+
+/* Scale animations */
+.scaleInUp {
+  animation: scaleInUp 0.7s cubic-bezier(.2,.9,.2,1) forwards;
+}
+@keyframes scaleInUp {
+  from { opacity: 0; transform: scale(0.8) translateY(18px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.scaleOutDown {
+  animation: scaleOutDown 0.95s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes scaleOutDown {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to   { opacity: 0; transform: scale(0.8) translateY(18px); }
+}

@@ -1,0 +1,14 @@
+:root {
+  --primary-color: #0070f3;
+  --secondary-color: #1a1a1a;
+  --background-color: #ffffff;
+  --text-color: #333333;
+  --accent-color: #ff4081;
+  --font-family: 'Helvetica Neue', Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-size-large: 24px;
+  --font-size-small: 14px;
+  --spacing-small: 8px;
+  --spacing-medium: 16px;
+  --spacing-large: 32px;
+}

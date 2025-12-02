@@ -1,0 +1,119 @@
+@import "../styles/variables.css";
+@import "../styles/animations.css";
+
+/* theme variables for light / dark */
+:root {
+  --bg: #ffffff;
+  --surface: rgba(255,255,255,0.9);
+  --text: #111111;
+  --muted: #5b6b7a;
+  --primary: #2f5aa6;
+  --accent: #7fb0e6;
+}
+
+html.dark {
+  --bg: #242526;
+  --surface: rgba(40,40,40,0.92);
+  --text: #e6eef8;
+  --muted: #9aa8bb;
+  --primary: #87b6e6;
+  --accent: #4f7fb6;
+}
+
+/* apply basic page colors */
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background .25s ease, color .25s ease;
+}
+
+/* keep themeToggle as fallback for non-module rules */
+.themeToggle { color: var(--text); background: transparent; }
+
+/* header surface */
+.header {
+  background: var(--surface) !important;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+/* theme toggle styling (module class used in Header.module.css but globals ensure colors) */
+.themeToggle {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 6px;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+html.dark .themeToggle {
+  border-color: rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  color: var(--text);
+}
+
+/* ensure buttons/icons use currentColor */
+.themeToggle svg { color: inherit; fill: none; stroke: currentColor; }
+
+/* small preference: respect user motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f4f4f4;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header {
+  background: var(--surface) !important;
+  color: #fff;
+  padding: 10px 0;
+}
+
+.footer {
+  background: #333;
+  color: #fff;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.hero {
+  background: #0070f3;
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.projects {
+  padding: 40px 20px;
+}
+
+.about {
+  padding: 40px 20px;
+}
+
+/* helpers so non-module CSS can use the vars */
+.bg-surface { background: var(--surface); }
+.text { color: var(--text); }

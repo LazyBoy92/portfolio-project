@@ -1,0 +1,212 @@
+.landing {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 20px;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* center container */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: center;
+  padding: 0 12px;
+}
+
+.inner {
+  text-align: center;
+  max-width: 820px;
+}
+
+/* big gradient retro title */
+.title {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  margin: 0 0 18px;
+  line-height: 0.9;
+  background: linear-gradient(180deg, #ffcc33 0%, #ff6aa1 48%, #b63f9a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow:
+    0 8px 0 rgba(0,0,0,0.5),
+    0 12px 30px rgba(0,0,0,0.45);
+  letter-spacing: 1px;
+}
+
+/* subtitle */
+.subtitle {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  font-size: 1.05rem;
+  color: var(--muted); /* brighter */
+  margin: 0 0 26px;
+  font-weight: 400;
+}
+.handle {
+  display: inline-block;
+  color: #a7d0ff;
+  font-weight: 600;
+}
+
+/* action buttons */
+.actions {
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.primary {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(45,67,120,0.18);
+  transition: transform .13s ease, box-shadow .13s ease;
+}
+.primary:hover { transform: translateY(-3px); }
+
+.secondary {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 2px solid rgba(111,139,189,0.6);
+  color: #bcd7f5;
+  text-decoration: none;
+  font-weight: 700;
+  background: transparent;
+  transition: transform .13s ease, background .13s ease;
+}
+.secondary:hover { transform: translateY(-3px); background: rgba(255,255,255,0.02); }
+
+/* vertical socials (left) */
+.socials {
+  position: absolute;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.socialItem { display: block; }
+.socialLink {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+  text-decoration: none;
+}
+
+/* scroll indicator (right) */
+.scroll {
+  position: absolute;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-direction: column;
+}
+.scrollText {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 6px;
+  color: rgba(170,200,235,0.8);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.scrollLine {
+  width: 2px;
+  height: 54px;
+  background: linear-gradient(180deg,#4f7fb6,#87b6e6);
+  border-radius: 4px;
+  margin-top: 12px;
+}
+
+/* apply the retro gradient + heavy shadow + stroke to the typewriter text */
+.typewriterText {
+  display: inline-block;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-weight: 800;
+  font-size: inherit;
+  line-height: 1;
+  letter-spacing: 1px;
+
+  /* brighter retro gradient */
+  background: linear-gradient(180deg, #fff28a 0%, #ffd07a 35%, #ff7fb3 75%, #ff5aa0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* thinner, lighter outline */
+  -webkit-text-stroke: 1.4px rgba(0,0,0,0.6);
+  text-stroke: 1.4px rgba(0,0,0,0.6);
+
+  /* softer, brighter shadow */
+  text-shadow:
+    0 6px 0 rgba(0,0,0,0.38),
+    0 12px 22px rgba(0,0,0,0.22),
+    0 2px 8px rgba(255,255,255,0.03);
+  transform: translateZ(0);
+}
+
+/* brighter cursor so it's visible on the lighter gradient */
+.typewriter-cursor {
+  display: inline-block;
+  width: 4px;
+  height: 1.05em;
+  background: #ffffff;
+  margin-left: 8px;
+  border-radius: 2px;
+  animation: type-blink 1s steps(2, start) infinite;
+}
+
+/* blinking vertical bar, uses current text color */
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.05em;
+  background: currentColor;
+  margin-left: 8px;
+  border-radius: 2px;
+  animation: type-blink 1s steps(2, start) infinite;
+}
+
+@keyframes type-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* responsive */
+@media (max-width: 880px) {
+  .title { font-size: clamp(2.2rem, 7.5vw, 4rem); }
+  .socials { left: 14px; gap: 12px; }
+  .scroll { right: 14px; display: none; } /* hide on small screens */
+}
+
+@media (max-width: 480px) {
+  .primary, .secondary { padding: 10px 16px; font-size: 0.95rem; }
+  .title { font-size: clamp(1.8rem, 9vw, 3rem); }
+}
+
+/* add at end of file or in an imported global animations CSS */

@@ -1,0 +1,113 @@
+/* Entrance (keep existing) */
+.fadeInUp {
+  animation: fadeInUp 0.7s cubic-bezier(.2,.9,.2,1) forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); } /* starts below */
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animasi keluar sangat smooth */
+.fade-out-down {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.fade-out-down.hidden {
+  opacity: 0;
+  transform: translateY(35px);
+}
+
+
+/* Global parent + descendants fade-out (applies to every child) */
+.fadeOutAll {
+  animation: fadeOutSlow 0.95s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.fadeOutAll *,
+.fadeOutAll {
+  animation: fadeOutSlow 0.95s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+/* Single keyframe used for all elements */
+@keyframes fadeOutSlow {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(22px); }
+}
+
+/* Optional: a slightly lighter variant if you want only the parent to animate (not all children) */
+.fadeOutParent {
+  opacity: 0 !important;
+  transform: translateY(18px) !important;
+  transition: opacity 0.95s cubic-bezier(.2,.8,.2,1), transform 0.95s cubic-bezier(.2,.8,.2,1);
+  will-change: opacity, transform;
+}
+
+/* Subtle fade-in (no translate) */
+.fadeIn {
+  opacity: 0;
+  animation: fadeIn .6s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Exit */
+.fadeOut {
+  /* slower, smooth ease-out */
+  animation: fadeOutSlow 0.95s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes fadeOutSlow {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(18px); }
+}
+
+.fadeOutDown {
+  /* slightly longer and smoother downward fade */
+  animation: fadeOutDown 0.95s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes fadeOutDown {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(30px); } /* exits downward */
+}
+
+/* Scale out example */
+.scaleOut {
+  opacity: 1;
+  transform: scale(1);
+  animation: scaleOut .55s ease forwards;
+}
+@keyframes scaleOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(.98); }
+}
+
+/* Scale in + fade in (small to normal) */
+.scaleInUp {
+  animation: scaleInUp 0.7s cubic-bezier(.2,.9,.2,1) forwards;
+}
+@keyframes scaleInUp {
+  from { opacity: 0; transform: scale(0.8) translateY(30px); } /* increased translateY for more "from below" */
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Scale out + fade out (normal to small) */
+.scaleOutDown {
+  animation: scaleOutDown 0.95s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes scaleOutDown {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to   { opacity: 0; transform: scale(0.8) translateY(30px); } /* moves down on exit */
+}
